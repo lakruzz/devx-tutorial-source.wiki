@@ -1,18 +1,44 @@
 ## Create a workspace file in the root of your repo.
 
-Command Palette 
-- Mac: ⬆⌘P (`shift+command+P`)
-- Windows/Linux: ⬆^P (`shift+ctrl+P`)
+
+Here is a simple footnote[^1].
+
+A footnote can also have multiple lines[^2].
+
+[^1]: My reference.
+[^2]: To add line breaks within a footnote, add 2 spaces to the end of a line.  
+This is a second line.
+
+
+If you do not use an explicit workspace, VC Code will implicitly create one for you. From a DevX perspective its not nice when things happen implicitly. 
+
+> [!IMPORTANT]  
+> If you _don't_ use a named workspace, but just go with VS Code's implied one — and you add a new folder to the workspace. Then VS Code will see that as a _new_ and _different_ workspace and as an undesired side effect all your current and historic chat sessions with Copilot and, and all open terminal prompts are gone.
+
+From the Command Palette[^shortcut] in VS Code: 
 
 `Workspaces:Save Workspace As...` → `default.code-workspace``
 
-### Why
+[^shortcut]:
+>[!TIP]
+>Command Palette shortcut 
+>- Mac: ⬆⌘P (`shift+command+P`)
+>- Windows/Linux: ⬆^P (`shift+ctrl+P`)
 
-If you do not use an explicit workspace, VC Code will implicitly create one for you.
+<details><summary><code>./default.code-space</code></summary>
 
-But we don't want things to happen implicitly. That is an anti-pattern in a Configuration as Code approach. But it's also not just a _principle_. It comes with benefits. I can store VS Code settings in the workspace context, and I can add and remove additional folders, without resetting my CoPilot chat sessions.
+```json
+{
+  "folders": [
+    {
+      "path": ".",
+    },
+  ],
+  "settings": {},
+}
+```
+</details>
 
-Yep: If you _don't_ use a named workspace, but just go with VS Code's implied one — and you add a new folder to the workspace. Then VS Code will see that as a _new_ or _different_ workspace and as an undesired side effect all your current and historic chat sessions with Copilot are gone.
 
 ## Add a Dev Container
 
